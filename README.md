@@ -20,6 +20,50 @@ Tutorials
 | [WFST_Tutorial](https://github.com/NVIDIA/NeMo-text-processing/blob/main/tutorials/WFST_Tutorial.ipynb)   | In-depth tutorial on grammar customization        |
 
 
+Supported Languages
+-------------------
+
+NeMo-text-processing supports text normalization and/or inverse text normalization for multiple languages including:
+
+| Language | Code | Text Normalization | Inverse Text Normalization |
+| --- | --- | --- | --- |
+| English | `en` | Yes | Yes |
+| Spanish | `es` | Yes | Yes |
+| German | `de` | Yes | Yes |
+| French | `fr` | Yes | Yes |
+| Russian | `ru` | Yes | Yes |
+| Arabic | `ar` | Yes | Yes |
+| **Emirati Arabic** | **`ar_ae`** | **Yes** | - |
+| Vietnamese | `vi` | Yes | Yes |
+| Chinese | `zh` | Yes | Yes |
+| Japanese | `ja` | - | Yes |
+| Swedish | `sv` | Yes | Yes |
+| Hungarian | `hu` | Yes | - |
+| Italian | `it` | Yes | - |
+| Portuguese | `pt` | - | Yes |
+| Armenian | `hy` | Yes | Yes |
+| Marathi | `mr` | - | Yes |
+| Hebrew | `he` | - | Yes |
+
+### Emirati Arabic (`ar_ae`) Text Normalization
+
+The `ar_ae` module provides WFST-based text normalization for the Emirati Arabic dialect. Supported semiotic classes:
+
+- **Cardinal** numbers (up to thousands, with Emirati dialect forms like مية, ميتين, ألفين)
+- **Date** expressions
+- **Decimal** numbers
+- **Electronic** entities (URLs, emails)
+- **Fraction** expressions (with singular/dual/plural forms)
+- **Measure** expressions (units of measurement)
+- **Money** (20+ Arab-world currencies including AED درهم, plus international currencies)
+- **Telephone** numbers
+
+```python
+from nemo_text_processing.text_normalization.normalize import Normalizer
+normalizer = Normalizer(input_case='cased', lang='ar_ae')
+normalizer.normalize("1500")  # "ألف وخمس مية"
+```
+
 Getting help
 --------------
 If you have a question which is not answered in the [Github discussions](https://github.com/NVIDIA/NeMo-text-processing/discussions), encounter a bug or have a feature request, please create a [Github issue](https://github.com/NVIDIA/NeMo-text-processing/issues). We also welcome you to directly open a [pull request](https://github.com/NVIDIA/NeMo-text-processing/pulls) to fix a bug or add a feature.
